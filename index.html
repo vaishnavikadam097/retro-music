@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Cassette Player</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body>
+  <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">🌙</button>
+  
+  <main class="container">
+    <header class="header">
+      <h1 class="title" id="appTitle">🎵 Retro Cassette Player ✦</h1>
+    </header>
+    
+    <div class="main-content">
+      <section class="player-section">
+        <div class="cassette-player">
+          <div class="cassette" id="cassette">
+            <div class="cassette-label" id="cassetteLabel">My Mix Tape ♡</div>
+            <div class="cassette-window">
+              <div class="reel" id="reelLeft"></div>
+              <div class="tape-line"></div>
+              <div class="reel" id="reelRight"></div>
+            </div>
+            <div class="led-indicators">
+              <div class="led play" id="ledPlay"></div>
+              <div class="led pause" id="ledPause"></div>
+              <div class="led stop active" id="ledStop"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="controls">
+          <button class="control-btn" id="rewindBtn" aria-label="Rewind">⏪</button>
+          <button class="control-btn play" id="playBtn" aria-label="Play">▶️</button>
+          <button class="control-btn" id="forwardBtn" aria-label="Forward">⏩</button>
+          <button class="control-btn" id="stopBtn" aria-label="Stop">⏹️</button>
+        </div>
+        
+        <div class="seek-container">
+          <div class="seek-bar" id="seekBar">
+            <div class="seek-progress" id="seekProgress"></div>
+          </div>
+          <div class="time-display">
+            <span id="currentTime">0:00</span>
+            <span id="totalTime">0:00</span>
+          </div>
+        </div>
+        
+        <div class="volume-control">
+          <button class="volume-btn" id="muteBtn" aria-label="Mute">🔊</button>
+          <div class="volume-slider" id="volumeSlider">
+            <div class="volume-level" id="volumeLevel"></div>
+          </div>
+        </div>
+      </section>
+      
+      <aside class="playlist-section">
+        <h2 class="playlist-header" id="playlistTitle">Now Playing</h2>
+        <div style="margin-bottom: 15px;">
+          <label for="categorySelect" style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px;">🎵 Mood:</label>
+          <select id="categorySelect" style="width: 100%; padding: 10px; border: 3px solid var(--border-color); border-radius: 10px; background: var(--surface-glass); color: var(--text-primary); font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer;">
+            <option value="goodVibes">✨ Good Vibes</option>
+            <option value="sunny">☀️ Sunny</option>
+            <option value="dance">💃 Dance</option>
+            <option value="rock">🎸 Rock</option>
+            <option value="love">💕 Love</option>
+            <option value="liked">❤️ Liked Songs</option>
+          </select>
+        </div>
+        <div class="playlist" id="playlist"></div>
+      </aside>
+    </div>
+    
+    <section class="customization">
+      <h3>🎨 Customize Your Cassette</h3>
+      <div class="color-options">
+        <div class="color-option pink active" data-color="#FF69B4" aria-label="Pink cassette"></div>
+        <div class="color-option purple" data-color="#8B008B" aria-label="Purple cassette"></div>
+        <div class="color-option blue" data-color="#4169E1" aria-label="Blue cassette"></div>
+        <div class="color-option yellow" data-color="#FFD700" aria-label="Yellow cassette"></div>
+        <div class="color-option mint" data-color="#98FF98" aria-label="Mint cassette"></div>
+      </div>
+      <input type="text" class="label-input" id="labelInput" placeholder="Write your cassette label..." maxlength="30">
+      <div class="upload-section">
+        <label for="audioUpload" class="upload-btn">Upload MP3 📁</label>
+        <input type="file" id="audioUpload" accept="audio/mp3,audio/mpeg" style="display: none;" multiple>
+      </div>
+    </section>
+  </main>
+  
+  <audio id="audioPlayer"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
